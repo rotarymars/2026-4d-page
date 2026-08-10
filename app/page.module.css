@@ -9,7 +9,9 @@
 
 .eyebrow { display: inline-block; padding: 7px 15px; border-radius: 999px; background: var(--red); color: var(--cream); font-size: 11px; font-weight: 850; letter-spacing: 0.12em; }
 .heroCopy h1, .storyHeading h2, .sceneCopy h2 { font-family: Arial, Helvetica, sans-serif; font-weight: 900; letter-spacing: 0; }
-.heroCopy h1 { margin-top: 20px; font-size: clamp(46px, 7.4vw, 108px); line-height: 0.92; }
+/* Japanese display type needs more leading than Latin — below ~1.05 the 半濁点 of
+   プ collides with the line above. */
+.heroCopy h1 { margin-top: 20px; font-size: clamp(46px, 7.4vw, 108px); line-height: 1.08; }
 .heroCopy h1 span { display: block; }
 /* The punchline gets the poster's red. */
 .heroAccent { color: var(--red); }
@@ -30,7 +32,7 @@
 
 .story { width: min(1220px, 100%); margin: 0 auto; padding: clamp(76px, 10vw, 140px) 24px; }
 .storyHeading { max-width: 800px; }
-.storyHeading h2 { margin-top: 20px; font-size: clamp(42px, 5.8vw, 84px); line-height: 0.98; }
+.storyHeading h2 { margin-top: 20px; font-size: clamp(42px, 5.8vw, 84px); line-height: 1.08; }
 .storyHeading h2 em { font-style: normal; color: var(--red); }
 .storyBody { margin-top: clamp(46px, 7vw, 92px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, 0.75fr); gap: clamp(42px, 9vw, 150px); align-items: start; }
 .storyText { display: flex; flex-direction: column; align-items: start; gap: clamp(30px, 4vw, 46px); }
