@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { production, productionFacts, storyLead } from "../content";
+import { characters, production, productionFacts, storyLead, synopsis } from "../content";
 import { SiteFooter } from "../site-footer";
 import { SiteNav } from "../site-nav";
 import styles from "./page.module.css";
@@ -31,7 +31,13 @@ export default function Story() {
 
       <div className={styles.body}>
         <div className={styles.prose}>
-          <p>{storyLead}</p>
+          {synopsis.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <p className={styles.credit}>
+            脚本：{production.playwright}
+            <a href={production.scriptUrl} target="_blank" rel="noreferrer noopener">はりとら 上演台本</a>
+          </p>
         </div>
         <div className={styles.aside}>
           <p className={styles.factsTitle}>公演情報</p>
@@ -45,6 +51,22 @@ export default function Story() {
           </dl>
         </div>
       </div>
+
+      <section className={styles.cast} aria-labelledby="cast-title">
+        <div className={styles.castInner}>
+          <p className={styles.eyebrow}>CHARACTERS</p>
+          <h2 id="cast-title">登場人物は、<em>4人</em>。</h2>
+          <ul className={styles.castList}>
+            {characters.map((character, index) => (
+              <li className={styles.castCard} key={character.name}>
+                <span className={styles.castNumber}>0{index + 1}</span>
+                <p className={styles.castName}>{character.name}</p>
+                <p className={styles.castNote}>{character.note}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <SiteFooter />
     </main>
