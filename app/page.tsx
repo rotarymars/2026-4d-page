@@ -4,19 +4,34 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { production, productionFacts, storyLead } from "./content";
+import { InlineScript } from "./inline-script";
 import { SiteFooter } from "./site-footer";
 import { SiteNav } from "./site-nav";
 import styles from "./page.module.css";
 
 const tickerLine = `4D BURGER SHOP ★ ${production.dates} ★ ${production.school} ★ ${production.tagline}★ `;
 
+const SPLASH_IMAGE_ID = "splash-poster";
+// Runs while the browser parses this element, so on a playing load the poster starts
+// downloading as early as a normal src would, and on every other load never at all.
+const splashImageScript = `{var n=document.getElementById("${SPLASH_IMAGE_ID}");if(n&&document.documentElement.dataset.splash==="show")n.src="/IMG_1798.JPG"}`;
+
 export default function Home() {
   const [isSplashVisible, setIsSplashVisible] = useState(true);
   const [isSplashLeaving, setIsSplashLeaving] = useState(false);
 
   useEffect(() => {
+    const root = document.documentElement;
+    // Not opted into the intro: the markup stays mounted but display:none, so
+    // there is nothing to time and the image is never fetched.
+    if (root.dataset.splash !== "show") return;
+
     const fadeTimer = window.setTimeout(() => setIsSplashLeaving(true), 3000);
-    const removeTimer = window.setTimeout(() => setIsSplashVisible(false), 4200);
+    const removeTimer = window.setTimeout(() => {
+      // Consumed on the way out, so navigating back to this page does not replay it.
+      delete root.dataset.splash;
+      setIsSplashVisible(false);
+    }, 4200);
 
     return () => {
       window.clearTimeout(fadeTimer);
@@ -29,7 +44,14 @@ export default function Home() {
       {isSplashVisible && (
         <div className={`${styles.splash} ${isSplashLeaving ? styles.splashLeaving : ""}`} aria-hidden="true">
           <div className={styles.splashStage}>
-            <Image className={styles.splashImage} src="/IMG_1798.JPG" alt="" width={924} height={1095} sizes="100vw" preload />
+            {/*
+              A hidden <img> is still fetched by the browser, even lazy and display:none,
+              so the poster is left src-less and wired up by the script below only on the
+              loads that actually play the intro. That rules out next/image here.
+            */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img id={SPLASH_IMAGE_ID} className={styles.splashImage} alt="" width={924} height={1095} suppressHydrationWarning />
+            <InlineScript html={splashImageScript} />
           </div>
           <p className={styles.splashCaption}>
             <span>{production.school}</span>

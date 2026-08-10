@@ -52,7 +52,10 @@
 .sceneCopy h2 em { font-style: normal; color: var(--yellow); }
 .sceneCopy > p:last-child { max-width: 26ch; margin-top: 30px; font-size: 16px; font-weight: 700; line-height: 1.6; }
 
-.splash { position: fixed; inset: 0; z-index: 20; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: clamp(18px, 3.5vw, 46px) 20px clamp(40px, 5vw, 64px); background: var(--poster); color: var(--ink); transition: opacity 0.9s ease, visibility 0.9s ease; }
+/* Hidden unless the pre-hydration script in the layout opted this load into the
+   intro, so a reload or a return from /story never flashes it. */
+.splash { display: none; position: fixed; inset: 0; z-index: 20; overflow: hidden; flex-direction: column; align-items: center; padding: clamp(18px, 3.5vw, 46px) 20px clamp(40px, 5vw, 64px); background: var(--poster); color: var(--ink); transition: opacity 0.9s ease, visibility 0.9s ease; }
+:global(html[data-splash="show"]) .splash { display: flex; }
 .splashLeaving { opacity: 0; visibility: hidden; }
 .splashStage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.9s ease; }
 .splashLeaving .splashStage { transform: scale(1.05); }
