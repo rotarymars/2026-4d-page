@@ -1,0 +1,11 @@
+.nav { position: relative; z-index: 2; width: min(1220px, calc(100% - 48px)); margin: 0 auto; padding: 22px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--ink); font-size: 12px; font-weight: 850; letter-spacing: 0.1em; }
+.wordmark { font-size: 14px; }
+.links { display: flex; gap: 10px; }
+.link { padding: 9px 18px; border: 2px solid var(--ink); border-radius: 999px; color: var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+.link:hover { background: var(--ink); color: var(--yellow); box-shadow: 4px 4px 0 var(--red); transform: translate(-2px, -2px); }
+.link[aria-current="page"] { background: var(--ink); color: var(--yellow); box-shadow: 3px 3px 0 var(--red); }
+
+@media (max-width: 760px) {
+  .nav { width: min(100% - 32px, 1220px); }
+  .link { padding: 8px 14px; }
+}

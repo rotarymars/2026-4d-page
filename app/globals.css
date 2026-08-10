@@ -1,7 +1,24 @@
 :root {
-  /* The poster's own yellow and a warm near-black — the page keeps this palette in either colour scheme. */
-  --background: #ffd712;
-  --foreground: #1c1206;
+  /* Sampled straight off the poster art (IMG_1798.JPG) and converted from Display P3 to sRGB. */
+  --ink: #1c1206;
+  --yellow: #ffd712;
+  --red: #e61b24;
+  --orange: #e85513;
+  --green: #65b73f;
+  --cream: #fffdf2;
+  --poster: #ffda10;
+  --line: rgb(28 18 6 / 22%);
+
+  /* The page keeps this palette in either colour scheme. */
+  --background: var(--yellow);
+  --foreground: var(--ink);
+}
+
+/* IMG_1798.JPG ships a Display P3 profile; match its yellow exactly so the splash reads as one continuous sheet. */
+@supports (background: color(display-p3 1 1 1)) {
+  :root {
+    --poster: color(display-p3 0.9804 0.851 0.298);
+  }
 }
 
 html {

@@ -1,17 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { production, productionFacts, storyLead } from "./content";
+import { SiteNav } from "./site-nav";
 import styles from "./page.module.css";
 
-const productionFacts = [
-  { label: "公演", value: "都立小石川中等教育学校 4D" },
-  { label: "作品", value: "4D ハンバーガーショップの野望" },
-  { label: "出演", value: "4D" },
-  { label: "日程", value: "9/12 - 9/13" },
-];
-
-const tickerLine = "4D BURGER SHOP ★ 9.12 SAT — 9.13 SUN ★ 都立小石川中等教育学校 4D ★ おいしいだけじゃ、終われない。★ ";
+const tickerLine = `4D BURGER SHOP ★ ${production.dates} ★ ${production.school} ★ ${production.tagline}★ `;
 
 export default function Home() {
   const [isSplashVisible, setIsSplashVisible] = useState(true);
@@ -35,8 +31,8 @@ export default function Home() {
             <Image className={styles.splashImage} src="/IMG_1798.JPG" alt="" width={924} height={1095} sizes="100vw" preload />
           </div>
           <p className={styles.splashCaption}>
-            <span>都立小石川中等教育学校 4D</span>
-            <span>文化祭公演 9.12 — 9.13</span>
+            <span>{production.school}</span>
+            <span>{production.occasion} 9.12 — 9.13</span>
           </p>
           <div className={styles.splashBar}>
             <span />
@@ -47,27 +43,24 @@ export default function Home() {
       <section className={styles.hero} id="top">
         <div className={styles.heroBurst} aria-hidden="true" />
         <div className={styles.heroStripes} aria-hidden="true" />
-        <nav className={styles.nav} aria-label="ページ内ナビゲーション">
-          <a className={styles.wordmark} href="#top">4D BURGER SHOP</a>
-          <a className={styles.navLink} href="#story">STORY</a>
-        </nav>
+        <SiteNav current="/" />
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>都立小石川中等教育学校 4D ／ 文化祭公演</p>
+            <p className={styles.eyebrow}>{production.school} ／ {production.occasion}</p>
             <h1>
               <span>4D</span>
               <span>ハンバーガー</span>
               <span>ショップ</span>
               <span className={styles.heroAccent}>の野望</span>
             </h1>
-            <p className={styles.tagline}>おいしいだけじゃ、終われない。</p>
+            <p className={styles.tagline}>{production.tagline}</p>
             <div className={styles.heroActions}>
-              <a className={styles.cta} href="#story">ストーリーを見る</a>
-              <p className={styles.dates}>9.12 SAT — 9.13 SUN</p>
+              <Link className={styles.cta} href="/story">ストーリーを見る</Link>
+              <p className={styles.dates}>{production.dates}</p>
             </div>
           </div>
           <div className={styles.heroPoster}>
-            <Image className={styles.heroImage} src="/IMG_1798.JPG" alt="4D ハンバーガーショップの野望の公演ポスター" width={924} height={1095} sizes="(max-width: 900px) 80vw, 420px" preload />
+            <Image className={styles.heroImage} src="/IMG_1798.JPG" alt={`${production.title}の公演ポスター`} width={924} height={1095} sizes="(max-width: 900px) 80vw, 420px" preload />
           </div>
         </div>
       </section>
@@ -80,13 +73,16 @@ export default function Home() {
         </div>
       </div>
 
-      <section className={styles.story} id="story" aria-labelledby="story-title">
+      <section className={styles.story} aria-labelledby="story-title">
         <div className={styles.storyHeading}>
           <p className={styles.eyebrow}>ABOUT THE SHOW</p>
           <h2 id="story-title">最高の<em>一口</em>を、<br />舞台の上で。</h2>
         </div>
         <div className={styles.storyBody}>
-          <p className={styles.intro}>ハンバーガーショップを舞台に、4Dのメンバーが全力で繰り広げるオリジナルステージ。にぎやかで、ちょっと欲張りで、最後まで目が離せない物語をお届けします。</p>
+          <div className={styles.storyText}>
+            <p className={styles.intro}>{storyLead}</p>
+            <Link className={styles.cta} href="/story">ストーリーを読む</Link>
+          </div>
           <dl className={styles.facts}>
             {productionFacts.map((fact) => (
               <div className={styles.fact} key={fact.label}>
@@ -100,7 +96,7 @@ export default function Home() {
 
       <section className={styles.scene} aria-labelledby="scene-title">
         <div className={styles.sceneImageWrap}>
-          <Image className={styles.sceneImage} src="/IMG_1799.JPG" alt="4D ハンバーガーショップの野望の舞台写真" width={1254} height={1254} sizes="(max-width: 760px) 100vw, 55vw" />
+          <Image className={styles.sceneImage} src="/IMG_1799.JPG" alt="4D のロゴ" width={1254} height={1254} sizes="(max-width: 760px) 100vw, 55vw" />
         </div>
         <div className={styles.sceneCopy}>
           <p className={styles.eyebrow}>ON THE MENU</p>
@@ -110,8 +106,8 @@ export default function Home() {
       </section>
 
       <footer className={styles.footer}>
-        <p>都立小石川中等教育学校 4D</p>
-        <p>4D ハンバーガーショップの野望</p>
+        <p>{production.school}</p>
+        <p>{production.title}</p>
       </footer>
     </main>
   );
