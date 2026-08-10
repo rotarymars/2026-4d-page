@@ -1,4 +1,8 @@
-.page { --ink: #182d2c; --red: #d64b35; --yellow: #eebc3a; --paper: #f6f0e6; --line: rgb(24 45 44 / 24%); background: var(--paper); color: var(--ink); }
+.page { --ink: #182d2c; --red: #d64b35; --yellow: #eebc3a; --paper: #f6f0e6; --poster: #ffda10; --line: rgb(24 45 44 / 24%); background: var(--paper); color: var(--ink); }
+/* IMG_1798.JPG ships a Display P3 profile; match its yellow exactly so the splash reads as one continuous sheet. */
+@supports (background: color(display-p3 1 1 1)) {
+  .page { --poster: color(display-p3 0.9804 0.851 0.298); }
+}
 .hero { position: relative; min-height: 100svh; overflow: hidden; background: var(--ink); color: #fffdf6; }
 .heroImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
 .heroVeil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 23 22 / 34%) 0%, rgb(8 23 22 / 16%) 38%, rgb(8 23 22 / 86%) 100%); }
@@ -30,14 +34,19 @@
 .sceneCopy h2 { max-width: 10ch; margin-top: 18px; font-size: clamp(42px, 5vw, 76px); line-height: 1; }
 .sceneCopy > p:last-child { max-width: 24ch; margin-top: 34px; font-size: 16px; font-weight: 650; line-height: 1.55; }
 .footer { display: flex; justify-content: space-between; gap: 24px; padding: 23px 24px; background: var(--ink); color: #fffdf6; font-size: 11px; font-weight: 700; letter-spacing: 0.07em; }
-.splash { position: fixed; inset: 0; z-index: 20; overflow: hidden; background: var(--ink); color: #fffdf6; transition: opacity 1.2s ease, visibility 1.2s ease; }
+.splash { position: fixed; inset: 0; z-index: 20; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: clamp(18px, 3.5vw, 46px) 20px clamp(40px, 5vw, 64px); background: var(--poster); color: var(--ink); transition: opacity 0.9s ease, visibility 0.9s ease; }
 .splashLeaving { opacity: 0; visibility: hidden; }
-.splashImage { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; transition: transform 1.2s ease; }
-.splashLeaving .splashImage { transform: scale(1.04); }
-.splashShade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 23 22 / 18%) 15%, rgb(8 23 22 / 78%) 100%); }
-.splashContent { position: absolute; right: 24px; bottom: clamp(50px, 10vw, 128px); left: 24px; max-width: 1100px; margin: 0 auto; }
-.splashContent p, .splashContent span { color: var(--yellow); font-size: 12px; font-weight: 800; letter-spacing: 0.11em; }
-.splashContent h1 { max-width: 11ch; margin: 16px 0 22px; font-size: clamp(50px, 9vw, 132px); line-height: 0.9; }
+.splashStage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.9s ease; }
+.splashLeaving .splashStage { transform: scale(1.05); }
+/* The scan has a few blown-out rows on its outer edge — trim them so the poster melts into the surrounding yellow. */
+.splashImage { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; clip-path: inset(0.5% 0.3%); animation: splashPop 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+.splashCaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px clamp(14px, 3vw, 30px); margin-top: clamp(14px, 2.5vw, 26px); font-size: clamp(11px, 1.15vw, 13px); font-weight: 800; letter-spacing: 0.14em; text-align: center; animation: splashRise 0.8s 0.2s ease both; }
+.splashCaption span:last-child { color: var(--red); }
+.splashBar { position: absolute; right: 0; bottom: 0; left: 0; height: 7px; background: rgb(24 45 44 / 15%); }
+.splashBar span { display: block; height: 100%; background: var(--red); transform-origin: left; animation: splashFill 3s linear both; }
+@keyframes splashPop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes splashRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes splashFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 760px) {
   .nav, .heroContent { width: min(100% - 32px, 1220px); }
   .heroContent { min-height: calc(100svh - 62px); }
@@ -48,4 +57,7 @@
   .sceneCopy { min-height: 410px; }
   .footer { flex-direction: column; }
 }
-@media (prefers-reduced-motion: reduce) { .splash, .splashImage { transition-duration: 0.01ms; } }
+@media (prefers-reduced-motion: reduce) {
+  .splash, .splashStage { transition-duration: 0.01ms; }
+  .splashImage, .splashCaption, .splashBar span { animation: none; }
+}

@@ -29,12 +29,15 @@ export default function Home() {
     <main className={styles.page}>
       {isSplashVisible && (
         <div className={`${styles.splash} ${isSplashLeaving ? styles.splashLeaving : ""}`} aria-hidden="true">
-          <Image className={styles.splashImage} src="/IMG_1798.JPG" alt="" width={924} height={1095} sizes="100vw" preload />
-          <div className={styles.splashShade} />
-          <div className={styles.splashContent}>
-            <p>都立小石川中等教育学校 4D</p>
-            <h1>4D ハンバーガーショップの野望</h1>
-            <span>文化祭公演</span>
+          <div className={styles.splashStage}>
+            <Image className={styles.splashImage} src="/IMG_1798.JPG" alt="" width={924} height={1095} sizes="100vw" preload />
+          </div>
+          <p className={styles.splashCaption}>
+            <span>都立小石川中等教育学校 4D</span>
+            <span>文化祭公演 9.12 — 9.13</span>
+          </p>
+          <div className={styles.splashBar}>
+            <span />
           </div>
         </div>
       )}
