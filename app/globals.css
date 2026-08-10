@@ -54,6 +54,14 @@ a {
   text-decoration: none;
 }
 
+/* Japanese has no spaces, so browsers will otherwise wrap mid-word (味わえ / ない).
+   Ignored where unsupported, which just restores that default behaviour. */
+h1,
+h2,
+p {
+  word-break: auto-phrase;
+}
+
 ::selection {
   background: #e61b24;
   color: #fffdf2;

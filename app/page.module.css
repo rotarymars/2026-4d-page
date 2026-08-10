@@ -49,9 +49,12 @@
 .sceneImage { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .sceneCopy { align-self: center; padding: clamp(46px, 7vw, 104px); }
 .sceneCopy .eyebrow { background: var(--yellow); color: var(--ink); }
-.sceneCopy h2 { max-width: 10ch; margin-top: 20px; font-size: clamp(40px, 4.8vw, 72px); line-height: 1.02; }
+/* Measured in em, not ch: a ch is the width of "0", so a ch-based cap fits far
+   fewer full-width Japanese characters than it looks like it should. Wide enough
+   here that the <br>s decide where the lines fall. */
+.sceneCopy h2 { max-width: 10em; margin-top: 20px; font-size: clamp(40px, 4.8vw, 72px); line-height: 1.08; }
 .sceneCopy h2 em { font-style: normal; color: var(--yellow); }
-.sceneCopy > p:last-child { max-width: 26ch; margin-top: 30px; font-size: 16px; font-weight: 700; line-height: 1.6; }
+.sceneCopy > p:last-child { max-width: 23em; margin-top: 30px; font-size: 16px; font-weight: 700; line-height: 1.7; }
 
 /* Hidden unless the pre-hydration script in the layout opted this load into the
    intro, so a reload or a return from /story never flashes it. */

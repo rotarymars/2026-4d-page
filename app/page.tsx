@@ -123,8 +123,8 @@ export default function Home() {
         </div>
         <div className={styles.sceneCopy}>
           <p className={styles.eyebrow}>ON THE MENU</p>
-          <h2 id="scene-title">笑って、<br />満たされて、<br /><em>また来たくなる。</em></h2>
-          <p>4Dがつくる、ここでしか味わえないステージです。</p>
+          <h2 id="scene-title">ご注文は、<br /><em>お笑い</em>で。</h2>
+          <p>学生、店長、店員、そして強盗。<br />4人がつくる、ハンバーガーショップのある一日。</p>
         </div>
       </section>
 
