@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "4D ハンバーガーショップの野望 | 都立小石川中等教育学校 4D",
-  description: "都立小石川中等教育学校 4Dによる文化祭公演、4D ハンバーガーショップの野望。",
+  description: "都立小石川中等教育学校の創作展で上演する、4Dによる「ハンバーガーショップの野望」。",
 };
 
 export default function RootLayout({
