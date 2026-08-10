@@ -11,6 +11,8 @@ const productionFacts = [
   { label: "日程", value: "9/12 - 9/13" },
 ];
 
+const tickerLine = "4D BURGER SHOP ★ 9.12 SAT — 9.13 SUN ★ 都立小石川中等教育学校 4D ★ おいしいだけじゃ、終われない。★ ";
+
 export default function Home() {
   const [isSplashVisible, setIsSplashVisible] = useState(true);
   const [isSplashLeaving, setIsSplashLeaving] = useState(false);
@@ -43,26 +45,45 @@ export default function Home() {
       )}
 
       <section className={styles.hero} id="top">
-        <Image className={styles.heroImage} src="/IMG_1798.JPG" alt="4D ハンバーガーショップの野望の舞台写真" width={924} height={1095} sizes="100vw" preload />
-        <div className={styles.heroVeil} />
+        <div className={styles.heroBurst} aria-hidden="true" />
+        <div className={styles.heroStripes} aria-hidden="true" />
         <nav className={styles.nav} aria-label="ページ内ナビゲーション">
           <a className={styles.wordmark} href="#top">4D BURGER SHOP</a>
           <a className={styles.navLink} href="#story">STORY</a>
         </nav>
-        <div className={styles.heroContent}>
-          <p className={styles.eyebrow}>都立小石川中等教育学校 4D / 文化祭公演</p>
-          <h1><span>4D</span><span>ハンバーガーショップ</span><span>の野望</span></h1>
-          <div className={styles.heroFooter}>
-            <p>おいしいだけじゃ、終われない。</p>
-            <p>9.12 SAT - 9.13 SUN</p>
+        <div className={styles.heroInner}>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>都立小石川中等教育学校 4D ／ 文化祭公演</p>
+            <h1>
+              <span>4D</span>
+              <span>ハンバーガー</span>
+              <span>ショップ</span>
+              <span className={styles.heroAccent}>の野望</span>
+            </h1>
+            <p className={styles.tagline}>おいしいだけじゃ、終われない。</p>
+            <div className={styles.heroActions}>
+              <a className={styles.cta} href="#story">ストーリーを見る</a>
+              <p className={styles.dates}>9.12 SAT — 9.13 SUN</p>
+            </div>
+          </div>
+          <div className={styles.heroPoster}>
+            <Image className={styles.heroImage} src="/IMG_1798.JPG" alt="4D ハンバーガーショップの野望の公演ポスター" width={924} height={1095} sizes="(max-width: 900px) 80vw, 420px" preload />
           </div>
         </div>
       </section>
 
+      <div className={styles.ticker} aria-hidden="true">
+        <div className={styles.tickerTrack}>
+          {[0, 1, 2, 3].map((index) => (
+            <span key={index}>{tickerLine}</span>
+          ))}
+        </div>
+      </div>
+
       <section className={styles.story} id="story" aria-labelledby="story-title">
         <div className={styles.storyHeading}>
           <p className={styles.eyebrow}>ABOUT THE SHOW</p>
-          <h2 id="story-title">最高の一口を、<br />舞台の上で。</h2>
+          <h2 id="story-title">最高の<em>一口</em>を、<br />舞台の上で。</h2>
         </div>
         <div className={styles.storyBody}>
           <p className={styles.intro}>ハンバーガーショップを舞台に、4Dのメンバーが全力で繰り広げるオリジナルステージ。にぎやかで、ちょっと欲張りで、最後まで目が離せない物語をお届けします。</p>
@@ -83,7 +104,7 @@ export default function Home() {
         </div>
         <div className={styles.sceneCopy}>
           <p className={styles.eyebrow}>ON THE MENU</p>
-          <h2 id="scene-title">笑って、<br />満たされて、<br />また来たくなる。</h2>
+          <h2 id="scene-title">笑って、<br />満たされて、<br /><em>また来たくなる。</em></h2>
           <p>4Dがつくる、ここでしか味わえないステージです。</p>
         </div>
       </section>

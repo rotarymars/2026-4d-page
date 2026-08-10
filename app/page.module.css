@@ -1,63 +1,100 @@
-.page { --ink: #182d2c; --red: #d64b35; --yellow: #eebc3a; --paper: #f6f0e6; --poster: #ffda10; --line: rgb(24 45 44 / 24%); background: var(--paper); color: var(--ink); }
+/* Palette sampled straight off the poster art (IMG_1798.JPG) and converted from Display P3 to sRGB. */
+.page { --ink: #1c1206; --yellow: #ffd712; --red: #e61b24; --orange: #e85513; --green: #65b73f; --cream: #fffdf2; --poster: #ffda10; --line: rgb(28 18 6 / 22%); background: var(--cream); color: var(--ink); overflow: clip; }
 /* IMG_1798.JPG ships a Display P3 profile; match its yellow exactly so the splash reads as one continuous sheet. */
 @supports (background: color(display-p3 1 1 1)) {
   .page { --poster: color(display-p3 0.9804 0.851 0.298); }
 }
-.hero { position: relative; min-height: 100svh; overflow: hidden; background: var(--ink); color: #fffdf6; }
-.heroImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
-.heroVeil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 23 22 / 34%) 0%, rgb(8 23 22 / 16%) 38%, rgb(8 23 22 / 86%) 100%); }
-.nav { position: relative; z-index: 1; width: min(1220px, calc(100% - 48px)); margin: 0 auto; padding: 25px 0; display: flex; align-items: center; justify-content: space-between; color: #fffdf6; font-size: 12px; font-weight: 750; letter-spacing: 0.08em; }
-.wordmark { font-size: 13px; }
-.navLink { padding-bottom: 4px; border-bottom: 1px solid currentColor; }
-.heroContent { position: relative; z-index: 1; width: min(1220px, calc(100% - 48px)); min-height: calc(100svh - 68px); margin: 0 auto; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 clamp(34px, 5vw, 70px); }
-.eyebrow { color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: 0.12em; }
-.hero .eyebrow { color: var(--yellow); }
-.heroContent h1, .storyHeading h2, .sceneCopy h2, .splashContent h1 { font-family: Arial, Helvetica, sans-serif; font-weight: 900; letter-spacing: 0; }
-.heroContent h1 { max-width: 11ch; margin-top: 16px; font-size: clamp(48px, 8vw, 118px); line-height: 0.92; }
-.heroContent h1 span { display: block; }
-.heroFooter { margin-top: clamp(28px, 5vw, 60px); display: flex; justify-content: space-between; gap: 24px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
-.heroFooter p:last-child { color: var(--yellow); }
-.story { width: min(1220px, 100%); margin: 0 auto; padding: clamp(80px, 11vw, 150px) 24px; }
+
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; background: var(--yellow); color: var(--ink); }
+/* Comic-book sunburst behind the pinned poster, plus the raking stripes the artwork itself uses. */
+.heroBurst { position: absolute; top: 52%; right: -14%; width: min(112vw, 1180px); aspect-ratio: 1; translate: 0 -50%; background: repeating-conic-gradient(from 4deg at 50% 50%, rgb(230 27 36 / 14%) 0deg 7deg, rgb(230 27 36 / 0%) 7deg 15deg); mask-image: radial-gradient(circle, #000 26%, transparent 70%); }
+.heroStripes { position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgb(28 18 6 / 5%) 0 3px, rgb(28 18 6 / 0%) 3px 24px); }
+
+.nav { position: relative; z-index: 2; width: min(1220px, calc(100% - 48px)); margin: 0 auto; padding: 22px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 12px; font-weight: 850; letter-spacing: 0.1em; }
+.wordmark { font-size: 14px; }
+.navLink { padding: 9px 18px; border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--yellow); box-shadow: 3px 3px 0 var(--red); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.navLink:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--red); }
+
+.heroInner { position: relative; z-index: 1; flex: 1; width: min(1220px, calc(100% - 48px)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.75fr); align-items: center; gap: clamp(32px, 5vw, 76px); padding: clamp(28px, 4vw, 56px) 0 clamp(40px, 5vw, 70px); }
+
+.eyebrow { display: inline-block; padding: 7px 15px; border-radius: 999px; background: var(--red); color: var(--cream); font-size: 11px; font-weight: 850; letter-spacing: 0.12em; }
+.heroCopy h1, .storyHeading h2, .sceneCopy h2 { font-family: Arial, Helvetica, sans-serif; font-weight: 900; letter-spacing: 0; }
+.heroCopy h1 { margin-top: 20px; font-size: clamp(46px, 7.4vw, 108px); line-height: 0.92; }
+.heroCopy h1 span { display: block; }
+/* The punchline gets the poster's red plus a hand-drawn underline. */
+.heroAccent { position: relative; width: fit-content; color: var(--red); }
+.heroAccent::after { content: ""; position: absolute; right: -4px; bottom: 0.06em; left: -4px; height: 0.12em; border-radius: 999px; background: var(--ink); }
+.tagline { margin-top: clamp(22px, 3vw, 34px); font-size: clamp(16px, 1.6vw, 20px); font-weight: 800; }
+.heroActions { margin-top: clamp(26px, 3.5vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; }
+.cta { padding: 15px 30px; border: 3px solid var(--ink); border-radius: 999px; background: var(--red); color: var(--cream); font-size: 14px; font-weight: 850; letter-spacing: 0.06em; box-shadow: 5px 5px 0 var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.cta:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
+.dates { font-size: clamp(15px, 1.5vw, 19px); font-weight: 900; letter-spacing: 0.04em; }
+
+/* The poster is pinned up rather than used as wallpaper, so the artwork stays legible instead of hiding under a veil. */
+.heroPoster { justify-self: end; width: 100%; max-width: 420px; padding: 12px; border: 3px solid var(--ink); background: var(--cream); box-shadow: 14px 14px 0 var(--red); rotate: -2.5deg; transition: rotate 0.3s ease, box-shadow 0.3s ease; }
+.heroPoster:hover { rotate: 0deg; box-shadow: 18px 18px 0 var(--red); }
+.heroImage { display: block; width: 100%; height: auto; }
+
+.ticker { display: flex; overflow: hidden; padding: 13px 0; border-block: 3px solid var(--ink); background: var(--red); color: var(--cream); font-size: 13px; font-weight: 850; letter-spacing: 0.16em; }
+.tickerTrack { display: flex; flex: none; animation: marquee 30s linear infinite; }
+.tickerTrack span { flex: none; padding-right: 44px; white-space: nowrap; }
+
+.story { width: min(1220px, 100%); margin: 0 auto; padding: clamp(76px, 10vw, 140px) 24px; }
 .storyHeading { max-width: 800px; }
-.storyHeading h2 { margin-top: 17px; font-size: clamp(44px, 6vw, 88px); line-height: 0.98; }
-.storyBody { margin-top: clamp(50px, 8vw, 100px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, 0.75fr); gap: clamp(42px, 10vw, 160px); }
-.intro { max-width: 620px; font-size: clamp(22px, 2.3vw, 33px); font-weight: 520; line-height: 1.5; }
-.facts { border-top: 1px solid var(--ink); }
-.fact { display: grid; grid-template-columns: 86px 1fr; gap: 18px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.35; }
-.fact dt { color: var(--red); font-weight: 800; }
-.fact dd { font-weight: 700; }
-.scene { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr); background: var(--red); color: #fffdf6; }
-.sceneImageWrap { min-height: min(61vw, 760px); overflow: hidden; }
-.sceneImage { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.sceneCopy { align-self: end; padding: clamp(46px, 8vw, 115px); }
-.sceneCopy .eyebrow { color: var(--yellow); }
-.sceneCopy h2 { max-width: 10ch; margin-top: 18px; font-size: clamp(42px, 5vw, 76px); line-height: 1; }
-.sceneCopy > p:last-child { max-width: 24ch; margin-top: 34px; font-size: 16px; font-weight: 650; line-height: 1.55; }
-.footer { display: flex; justify-content: space-between; gap: 24px; padding: 23px 24px; background: var(--ink); color: #fffdf6; font-size: 11px; font-weight: 700; letter-spacing: 0.07em; }
+.storyHeading h2 { margin-top: 20px; font-size: clamp(42px, 5.8vw, 84px); line-height: 0.98; }
+.storyHeading h2 em { font-style: normal; color: var(--red); }
+.storyBody { margin-top: clamp(46px, 7vw, 92px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, 0.75fr); gap: clamp(42px, 9vw, 150px); }
+.intro { max-width: 620px; font-size: clamp(21px, 2.2vw, 31px); font-weight: 600; line-height: 1.55; }
+.facts { align-self: start; padding: 8px 22px; border: 3px solid var(--ink); border-radius: 6px; background: var(--yellow); box-shadow: 9px 9px 0 var(--red); }
+.fact { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 18px; padding: 15px 0; border-bottom: 2px dashed var(--line); font-size: 14px; line-height: 1.4; }
+.fact:last-child { border-bottom: 0; }
+/* Red on yellow is too low-contrast for label-sized text, so the labels become red pills instead. */
+.fact dt { justify-self: start; padding: 5px 12px; border-radius: 999px; background: var(--red); color: var(--cream); font-size: 12px; font-weight: 900; }
+.fact dd { font-weight: 800; }
+
+.scene { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr); border-top: 3px solid var(--ink); background: var(--red); color: var(--cream); }
+.sceneImageWrap { min-height: min(58vw, 720px); overflow: hidden; border-right: 3px solid var(--ink); background: var(--orange); }
+.sceneImage { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.sceneCopy { align-self: center; padding: clamp(46px, 7vw, 104px); }
+.sceneCopy .eyebrow { background: var(--yellow); color: var(--ink); }
+.sceneCopy h2 { max-width: 10ch; margin-top: 20px; font-size: clamp(40px, 4.8vw, 72px); line-height: 1.02; }
+.sceneCopy h2 em { font-style: normal; color: var(--yellow); }
+.sceneCopy > p:last-child { max-width: 26ch; margin-top: 30px; font-size: 16px; font-weight: 700; line-height: 1.6; }
+
+.footer { display: flex; justify-content: space-between; gap: 24px; padding: 23px 24px; border-top: 3px solid var(--ink); background: var(--ink); color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: 0.07em; }
+
 .splash { position: fixed; inset: 0; z-index: 20; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: clamp(18px, 3.5vw, 46px) 20px clamp(40px, 5vw, 64px); background: var(--poster); color: var(--ink); transition: opacity 0.9s ease, visibility 0.9s ease; }
 .splashLeaving { opacity: 0; visibility: hidden; }
 .splashStage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.9s ease; }
 .splashLeaving .splashStage { transform: scale(1.05); }
 /* The scan has a few blown-out rows on its outer edge — trim them so the poster melts into the surrounding yellow. */
 .splashImage { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; clip-path: inset(0.5% 0.3%); animation: splashPop 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
-.splashCaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px clamp(14px, 3vw, 30px); margin-top: clamp(14px, 2.5vw, 26px); font-size: clamp(11px, 1.15vw, 13px); font-weight: 800; letter-spacing: 0.14em; text-align: center; animation: splashRise 0.8s 0.2s ease both; }
-.splashCaption span:last-child { color: var(--red); }
-.splashBar { position: absolute; right: 0; bottom: 0; left: 0; height: 7px; background: rgb(24 45 44 / 15%); }
+.splashCaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px clamp(14px, 3vw, 30px); margin-top: clamp(14px, 2.5vw, 26px); font-size: clamp(11px, 1.15vw, 13px); font-weight: 850; letter-spacing: 0.14em; text-align: center; animation: splashRise 0.8s 0.2s ease both; }
+.splashCaption span:last-child { padding: 5px 13px; border-radius: 999px; background: var(--red); color: var(--cream); }
+.splashBar { position: absolute; right: 0; bottom: 0; left: 0; height: 7px; background: rgb(28 18 6 / 15%); }
 .splashBar span { display: block; height: 100%; background: var(--red); transform-origin: left; animation: splashFill 3s linear both; }
+
 @keyframes splashPop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
 @keyframes splashRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes splashFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (max-width: 900px) {
+  .heroInner { grid-template-columns: 1fr; align-content: center; gap: clamp(30px, 6vw, 48px); }
+  .heroPoster { justify-self: start; max-width: min(360px, 80%); }
+}
 @media (max-width: 760px) {
-  .nav, .heroContent { width: min(100% - 32px, 1220px); }
-  .heroContent { min-height: calc(100svh - 62px); }
-  .heroFooter { flex-direction: column; gap: 10px; }
+  .nav, .heroInner { width: min(100% - 32px, 1220px); }
+  .heroActions { gap: 14px 20px; }
   .story { padding-inline: 20px; }
   .storyBody, .scene { grid-template-columns: 1fr; }
-  .sceneImageWrap { min-height: 100vw; }
-  .sceneCopy { min-height: 410px; }
+  /* Stacked, the square logo art is shown whole rather than cover-cropped into its own edges. */
+  .sceneImageWrap { min-height: 0; border-right: 0; border-bottom: 3px solid var(--ink); }
+  .sceneImage { height: auto; }
+  .sceneCopy { padding-block: clamp(46px, 12vw, 80px); }
   .footer { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
   .splash, .splashStage { transition-duration: 0.01ms; }
-  .splashImage, .splashCaption, .splashBar span { animation: none; }
+  .splashImage, .splashCaption, .splashBar span, .tickerTrack { animation: none; }
 }
