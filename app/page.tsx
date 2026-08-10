@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { production, productionFacts, storyLead } from "./content";
+import { SiteFooter } from "./site-footer";
 import { SiteNav } from "./site-nav";
 import styles from "./page.module.css";
 
@@ -105,10 +106,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className={styles.footer}>
-        <p>{production.school}</p>
-        <p>{production.title}</p>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

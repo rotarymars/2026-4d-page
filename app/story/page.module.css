@@ -25,11 +25,6 @@
 .poster:hover { rotate: 0deg; box-shadow: 18px 18px 0 var(--ink); }
 .posterImage { display: block; width: 100%; height: auto; }
 
-.back { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 26px; padding: clamp(30px, 4vw, 46px) 24px; border-top: 3px solid var(--ink); background: var(--red); color: var(--cream); }
-.back p { font-size: clamp(17px, 2vw, 26px); font-weight: 900; }
-.backLink { padding: 15px 30px; border: 3px solid var(--ink); border-radius: 999px; background: var(--yellow); color: var(--ink); font-size: 14px; font-weight: 850; letter-spacing: 0.06em; box-shadow: 5px 5px 0 var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
-.backLink:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
-
 @media (max-width: 900px) {
   .headInner { grid-template-columns: 1fr; gap: clamp(30px, 6vw, 48px); }
   .poster { justify-self: start; max-width: min(340px, 78%); }

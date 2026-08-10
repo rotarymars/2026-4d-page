@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { production, productionFacts, storyLead } from "../content";
+import { SiteFooter } from "../site-footer";
 import { SiteNav } from "../site-nav";
 import styles from "./page.module.css";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Story() {
   return (
     <main className={styles.page}>
-      <header className={styles.head}>
+      <header className={styles.head} id="top">
         <div className={styles.headBurst} aria-hidden="true" />
         <div className={styles.headStripes} aria-hidden="true" />
         <SiteNav current="/story" />
@@ -46,10 +46,7 @@ export default function Story() {
         </div>
       </div>
 
-      <div className={styles.back}>
-        <p>{production.dates}</p>
-        <Link className={styles.backLink} href="/">トップへもどる</Link>
-      </div>
+      <SiteFooter />
     </main>
   );
 }

@@ -52,8 +52,6 @@
 .sceneCopy h2 em { font-style: normal; color: var(--yellow); }
 .sceneCopy > p:last-child { max-width: 26ch; margin-top: 30px; font-size: 16px; font-weight: 700; line-height: 1.6; }
 
-.footer { display: flex; justify-content: space-between; gap: 24px; padding: 23px 24px; border-top: 3px solid var(--ink); background: var(--ink); color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: 0.07em; }
-
 .splash { position: fixed; inset: 0; z-index: 20; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: clamp(18px, 3.5vw, 46px) 20px clamp(40px, 5vw, 64px); background: var(--poster); color: var(--ink); transition: opacity 0.9s ease, visibility 0.9s ease; }
 .splashLeaving { opacity: 0; visibility: hidden; }
 .splashStage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.9s ease; }
@@ -83,7 +81,6 @@
   .sceneImageWrap { min-height: 0; border-right: 0; border-bottom: 3px solid var(--ink); }
   .sceneImage { height: auto; }
   .sceneCopy { padding-block: clamp(46px, 12vw, 80px); }
-  .footer { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
   .splash, .splashStage { transition-duration: 0.01ms; }
