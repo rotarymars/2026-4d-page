@@ -7,6 +7,7 @@ export const production = {
   scriptUrl: "https://haritora.net/look.cgi?script=2009",
   tagline: "おいしいだけじゃ、終われない。",
   dates: "9.12 SAT — 9.13 SUN",
+  instagram: { handle: "@4d_hamburger2026", url: "https://www.instagram.com/4d_hamburger2026" },
 };
 
 export const productionFacts = [
